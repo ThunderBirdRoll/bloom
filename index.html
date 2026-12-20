@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom Dawat — Wedding favours that grow into flowers</title>
+<meta name="description" content="Plantable seed-paper wedding favours. Your guests plant them, water them, and watch your celebration bloom. Bloom Dawat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#fff4f6;
+  --petal:#ffe1e9;
+  --rose:#f8b9cc;
+  --pink:#ec6f98;
+  --berry:#c23d72;
+  --deep:#8c2653;
+  --plum:#3d1428;
+  --ink:#5a2e44;
+  --leaf:#5f9d6e;
+  --leaf-soft:#dff0e2;
+  --gold:#f2b84b;
+  --cream:#fffaf6;
+  --radius:28px;
+  --shadow:0 20px 50px -20px rgba(194,61,114,.35);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --body:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:var(--body);color:var(--ink);background:var(--cream);
+  line-height:1.65;font-size:17px;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 500px at 90% -5%,rgba(248,185,204,.45),transparent 60%),
+    radial-gradient(700px 500px at -10% 30%,rgba(255,225,233,.8),transparent 60%);
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:110px 0;position:relative}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;
+  font-weight:500;color:var(--berry);margin-bottom:18px;
+}
+.eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
+h1,h2,h3{font-family:var(--display);color:var(--plum);line-height:1.05;font-weight:600}
+h2{font-size:clamp(2.3rem,4.6vw,3.8rem);letter-spacing:-.01em}
+h2 em,h1 em{font-style:italic;color:var(--berry);font-weight:500}
+.lead{font-size:1.12rem;max-width:56ch;opacity:.9}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;
+  font-weight:500;font-size:.98rem;letter-spacing:.02em;border:1.5px solid transparent;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s,color .35s;cursor:pointer;font-family:inherit;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--pink),var(--berry));color:#fff;
+  box-shadow:0 14px 30px -10px rgba(194,61,114,.65);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 38px -12px rgba(194,61,114,.7)}
+.btn-ghost{background:rgba(255,255,255,.6);border-color:var(--rose);color:var(--deep);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:#fff;transform:translateY(-3px)}
+.btn svg{width:18px;height:18px;transition:transform .35s}
+.btn:hover svg{transform:translateX(4px)}
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed;inset:14px 0 auto 0;z-index:50;
+}
+.nav{
+  width:min(1180px,94%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px 12px 26px;border-radius:999px;
+  background:rgba(255,250,246,.72);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(248,185,204,.6);box-shadow:0 10px 40px -18px rgba(140,38,83,.4);
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.7rem;font-weight:700;color:var(--plum);letter-spacing:.01em}
+.logo i{color:var(--berry);font-style:italic;font-weight:600}
+.logo svg{width:30px;height:30px}
+.menu{display:flex;align-items:center;gap:34px;list-style:none;font-size:.95rem;font-weight:500}
+.menu a{position:relative;padding:4px 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--pink);border-radius:2px;transition:width .35s}
+.menu a:not(.btn):hover::after{width:100%}
+.menu .btn{padding:12px 24px;font-size:.9rem}
+#nav-toggle{display:none}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--petal);cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:var(--deep);border-radius:2px;position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+
+/* ---------- HERO ---------- */
+.hero{padding:170px 0 90px;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--rose);
+  padding:8px 18px 8px 10px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--deep);margin-bottom:28px;
+  box-shadow:0 8px 24px -14px rgba(194,61,114,.6)
+}
+.pill b{background:var(--leaf);color:#fff;border-radius:999px;padding:3px 12px;font-weight:500;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(3.2rem,7vw,6rem);letter-spacing:-.02em;margin-bottom:26px}
+.hero h1 .squiggle{position:relative;display:inline-block}
+.hero h1 .squiggle svg{position:absolute;left:0;bottom:-12px;width:100%;height:16px}
+.hero .lead{margin-bottom:38px;font-size:1.2rem}
+.cta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:46px}
+.proof{display:flex;align-items:center;gap:18px;font-size:.92rem}
+.avatars{display:flex}
+.avatars span{width:42px;height:42px;border-radius:50%;border:3px solid var(--cream);margin-left:-12px;display:grid;place-items:center;font-size:1.1rem}
+.avatars span:first-child{margin-left:0}
+.avatars span:nth-child(1){background:#ffd1df}.avatars span:nth-child(2){background:#fde3b5}
+.avatars span:nth-child(3){background:#d4ecd9}.avatars span:nth-child(4){background:#ecd2f5}
+.proof strong{color:var(--plum);font-weight:600}
+
+/* hero scene */
+.scene-wrap{position:relative;display:grid;place-items:center}
+.scene{
+  position:relative;width:min(430px,100%);aspect-ratio:4/5.2;border-radius:260px 260px 36px 36px;
+  background:linear-gradient(180deg,#ffd6e3 0%,#ffe9ef 55%,#fff4f6 100%);
+  box-shadow:var(--shadow),inset 0 0 0 10px rgba(255,255,255,.6);
+  overflow:hidden;
+}
+.scene::before{ /* sun */
+  content:"";position:absolute;top:13%;right:14%;width:84px;height:84px;border-radius:50%;
+  background:radial-gradient(circle,#fff6d6 0,#ffe08a 55%,rgba(255,224,138,0) 72%);
+  animation:glow 10s ease-in-out infinite;
+}
+.scene::after{ /* hills */
+  content:"";position:absolute;left:-10%;right:-10%;bottom:70px;height:120px;
+  background:radial-gradient(ellipse at 30% 100%,#f7c9d7 0 55%,transparent 56%),radial-gradient(ellipse at 75% 100%,#f3b7ca 0 50%,transparent 51%);
+}
+.cloud{position:absolute;height:22px;width:84px;background:#fff;border-radius:99px;opacity:.9;animation:drift 18s linear infinite}
+.cloud::before{content:"";position:absolute;left:14px;top:-12px;width:36px;height:30px;border-radius:50%;background:#fff}
+.cloud::after{content:"";position:absolute;left:38px;top:-18px;width:30px;height:30px;border-radius:50%;background:#fff}
+.c1{top:22%;left:-90px}
+.c2{top:36%;left:-90px;transform:scale(.7);animation-delay:-9s;animation-duration:24s}
+.soil{
+  position:absolute;left:0;right:0;bottom:0;height:90px;
+  background:linear-gradient(180deg,#8a5a44,#5e3a2c);z-index:3;
+}
+.soil::before{
+  content:"";position:absolute;left:0;right:0;top:-14px;height:28px;
+  background:#8a5a44;border-radius:50% 50% 0 0 / 100% 100% 0 0;
+}
+.soil::after{
+  content:"";position:absolute;inset:18px 0 0 0;opacity:.35;
+  background:radial-gradient(circle at 20% 30%,#3c2318 0 3px,transparent 4px),radial-gradient(circle at 60% 60%,#3c2318 0 4px,transparent 5px),radial-gradient(circle at 85% 25%,#3c2318 0 3px,transparent 4px),radial-gradient(circle at 40% 80%,#3c2318 0 2px,transparent 3px);
+}
+.seed{
+  position:absolute;left:50%;bottom:76px;width:18px;height:26px;margin-left:-9px;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#d9a46c,#8d5a2b 70%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  animation:seed 10s ease-in-out infinite;
+}
+.plant{position:absolute;left:50%;bottom:78px;width:0;height:0;z-index:2;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.stem{
+  position:absolute;bottom:0;left:-4px;width:8px;height:0;border-radius:8px;
+  background:linear-gradient(90deg,#7fbf8c,#4e8d5e);animation:stem 10s cubic-bezier(.4,.1,.3,1) infinite;
+}
+.leaf{
+  position:absolute;width:62px;height:30px;border-radius:0 100% 0 100%;
+  background:linear-gradient(135deg,#8fd09c,#4d9060);transform:scale(0);
+  animation:leaf 10s ease-in-out infinite;
+}
+.leaf.l{left:-60px;top:62%;transform-origin:100% 100%;--r:-12deg;transform:scale(0) scaleX(-1) rotate(var(--r))}
+.leaf.r{left:6px;top:42%;transform-origin:0 100%;--r:-8deg}
+.leaf.l{animation-name:leafL}
+.flower{
+  position:absolute;left:50%;top:0;font-size:50px;width:0;height:0;
+  animation:bloom 10s ease-in-out infinite;transform-origin:0 0;
+}
+.petal{
+  position:absolute;left:-.28em;top:-1em;width:.56em;height:1em;
+  border-radius:50% 50% 50% 50%/72% 72% 28% 28%;
+  background:linear-gradient(180deg,var(--p1,#ffc7d9),var(--p2,#ec6f98));
+  transform-origin:50% 100%;transform:rotate(calc(var(--i)*45deg));
+  box-shadow:inset 0 -6px 10px rgba(194,61,114,.25);
+  animation:petal 10s ease-in-out infinite;
+}
+.petal.back{--p1:#ffa9c6;--p2:#d9487c;transform:rotate(calc(var(--i)*45deg + 22.5deg));animation-name:petalB;width:.5em;left:-.25em;height:.9em;top:-.9em}
+.core{
+  position:absolute;width:.64em;height:.64em;left:-.32em;top:-.32em;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#ffe08a,#f0a935 70%);box-shadow:0 0 0 .06em rgba(255,255,255,.55)
+}
+.drop{
+  position:absolute;top:-10%;width:10px;height:14px;background:linear-gradient(#bfe6ff,#6cb8ef);
+  border-radius:50% 50% 50% 50%/65% 65% 35% 35%;opacity:0;z-index:5;animation:drop 10s linear infinite;
+}
+.drop:nth-of-type(1){left:44%;animation-delay:.0s}
+.drop:nth-of-type(2){left:52%;animation-delay:.35s}
+.drop:nth-of-type(3){left:48%;animation-delay:.7s}
+.stage{
+  position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:6;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid var(--rose);
+  padding:7px 18px;border-radius:999px;font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);
+  overflow:hidden;height:34px;width:150px;
+}
+.stage span{display:block;height:20px;line-height:20px;text-align:center;animation:stagetext 10s steps(1) infinite}
+.stage-inner{animation:none}
+.stage .track{display:block;animation:track 10s steps(1) infinite}
+.stage .track span{animation:none;height:20px;line-height:20px;text-align:center;display:block}
+
+.float-card{
+  position:absolute;z-index:7;background:#fff;border-radius:20px;padding:14px 18px;display:flex;gap:12px;align-items:center;
+  box-shadow:0 18px 40px -16px rgba(140,38,83,.45);border:1px solid rgba(248,185,204,.6);
+  font-size:.88rem;line-height:1.3;animation:bob 6s ease-in-out infinite;
+}
+.float-card b{display:block;font-size:.95rem;color:var(--plum);font-weight:600}
+.float-card .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center}
+.float-card .ic svg{width:22px;height:22px}
+.fc1{left:-6%;bottom:22%}
+.fc1 .ic{background:var(--leaf-soft);color:var(--leaf)}
+.fc2{right:-4%;top:30%;animation-delay:-3s}
+.fc2 .ic{background:var(--petal);color:var(--berry)}
+
+.petals-fall{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals-fall i{
+  position:absolute;top:-40px;left:var(--x);width:var(--s);height:calc(var(--s)*1.4);
+  background:linear-gradient(160deg,#ffd2e0,#f58aae);border-radius:80% 0 80% 0;opacity:.75;
+  animation:fall var(--t) linear var(--d) infinite;
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee{
+  padding:26px 0;background:linear-gradient(90deg,var(--berry),var(--pink),var(--berry));color:#fff;overflow:hidden;
+  transform:rotate(-1.2deg);margin:-20px -2% 0;position:relative;z-index:3;box-shadow:0 20px 40px -20px rgba(140,38,83,.6)
+}
+.marquee-track{display:flex;gap:46px;width:max-content;animation:marquee 32s linear infinite;font-family:var(--display);font-size:1.7rem;font-style:italic;white-space:nowrap}
+.marquee-track span{display:inline-flex;align-items:center;gap:46px}
+.marquee-track span::after{content:"✿";font-style:normal;opacity:.8;font-size:1.2rem}
+
+/* ---------- IDEA ---------- */
+.idea{padding-top:150px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:64px}
+.card{
+  border-radius:var(--radius);padding:44px;position:relative;overflow:hidden;
+}
+.card.old{background:#f6efee;border:1.5px dashed #d8c3c8;color:#7a6168}
+.card.new{background:linear-gradient(160deg,#fff,var(--petal));border:1.5px solid var(--rose);box-shadow:var(--shadow)}
+.card h3{font-size:2.1rem;margin-bottom:6px}
+.card.old h3{color:#7a6168}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:5px 14px;border-radius:99px;margin-bottom:18px}
+.old .tag{background:#e9dcdc;color:#8a7078}
+.new .tag{background:var(--leaf);color:#fff}
+.card ul{list-style:none;margin-top:24px;display:grid;gap:14px}
+.card li{display:flex;gap:14px;align-items:flex-start}
+.card li svg{flex:none;width:24px;height:24px;margin-top:2px}
+.old li svg{color:#b99aa3}.new li svg{color:var(--leaf)}
+.card.new::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(236,111,152,.28),transparent 70%)
+}
+
+/* ---------- HOW ---------- */
+.how{background:linear-gradient(180deg,transparent,var(--blush) 20%,var(--blush) 80%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:70px;position:relative}
+.steps::before{
+  content:"";position:absolute;top:62px;left:12%;right:12%;border-top:2px dashed var(--rose);z-index:0
+}
+.step{
+  position:relative;z-index:1;text-align:center;background:#fff;border-radius:var(--radius);padding:30px 24px 34px;
+  border:1px solid rgba(248,185,204,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;
+}
+.step:hover{transform:translateY(-12px);box-shadow:var(--shadow)}
+.step .num{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  background:var(--plum);color:#fff;font-size:.78rem;letter-spacing:.14em;font-weight:500;padding:5px 14px;border-radius:99px
+}
+.step .art{
+  width:96px;height:96px;margin:14px auto 20px;border-radius:50%;background:var(--petal);display:grid;place-items:center;
+  box-shadow:inset 0 0 0 6px #fff,0 0 0 1px var(--rose);color:var(--berry)
+}
+.step .art svg{width:46px;height:46px}
+.step:nth-child(2) .art{background:#fde9c9;color:#b87a14}
+.step:nth-child(3) .art{background:#d9eefc;color:#3b8fd0}
+.step:nth-child(4) .art{background:var(--leaf-soft);color:var(--leaf)}
+.step h3{font-size:1.75rem;margin-bottom:8px}
+.step p{font-size:.95rem;opacity:.85}
+
+/* ---------- COLLECTION ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:64px}
+.fav{
+  background:#fff;border-radius:var(--radius);padding:18px;border:1px solid rgba(248,185,204,.55);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+}
+.fav:hover{transform:translateY(-10px) rotate(-.6deg);box-shadow:var(--shadow)}
+.paper{
+  position:relative;aspect-ratio:4/4.6;border-radius:18px;display:grid;place-items:center;text-align:center;padding:30px;overflow:hidden;
+  background-color:var(--bg,#ffe6ed);
+  background-image:
+    radial-gradient(circle at 12% 20%,rgba(255,255,255,.9) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 70% 12%,rgba(120,70,50,.55) 0 2px,transparent 2.5px),
+    radial-gradient(circle at 30% 70%,rgba(120,70,50,.5) 0 2.5px,transparent 3px),
+    radial-gradient(circle at 88% 62%,rgba(255,255,255,.9) 0 2px,transparent 2.5px),
+    radial-gradient(circle at 55% 88%,rgba(120,70,50,.5) 0 2px,transparent 2.5px),
+    radial-gradient(circle at 8% 90%,rgba(120,70,50,.45) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 92% 18%,rgba(120,70,50,.45) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 45% 40%,rgba(255,255,255,.7) 0 1.5px,transparent 2px),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 2px,transparent 2px 6px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 -30px 60px -30px rgba(194,61,114,.18);
+}
+.paper::before{
+  content:"";position:absolute;inset:14px;border:1.5px solid var(--line,rgba(194,61,114,.4));border-radius:12px
+}
+.paper .mini{position:relative;z-index:1}
+.paper .small{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--line-t,var(--berry));font-weight:500}
+.paper .names{font-family:var(--display);font-size:2.4rem;line-height:1.05;color:var(--plum);margin:12px 0 8px;font-weight:600}
+.paper .names em{display:block;font-size:1.3rem;color:var(--berry);font-style:italic;font-weight:500}
+.paper .date{font-size:.82rem;letter-spacing:.14em;color:var(--ink)}
+.paper .plant-me{
+  position:absolute;z-index:1;bottom:22px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  background:#fff;padding:5px 14px;border-radius:99px;color:var(--leaf);font-weight:600;white-space:nowrap
+}
+.p1{--bg:#ffe3ec}
+.p2{--bg:#fff0d4;--line:rgba(184,122,20,.45);--line-t:#b87a14}
+.p3{--bg:#e8f4ea;--line:rgba(95,157,110,.5);--line-t:#3f7d52}
+.fav .info{padding:22px 10px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.fav h3{font-size:1.7rem;margin-bottom:2px}
+.fav .info p{font-size:.9rem;opacity:.8}
+.fav .info .chip{flex:none;background:var(--petal);color:var(--deep);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:500}
+
+/* ---------- FLOWERS (CSS TABS) ---------- */
+.flowers{background:linear-gradient(135deg,var(--plum),#5b1d3d);color:#ffe9f0;overflow:hidden}
+.flowers h2{color:#fff}
+.flowers h2 em{color:var(--rose)}
+.flowers .eyebrow{color:var(--rose)}
+.flowers::before{
+  content:"";position:absolute;width:640px;height:640px;border-radius:50%;right:-220px;top:-220px;
+  background:radial-gradient(circle,rgba(236,111,152,.35),transparent 65%)
+}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
+.tabbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:50px 0 46px;position:relative}
+.tabbar label{
+  padding:13px 28px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);cursor:pointer;font-weight:500;
+  transition:.35s;font-size:.98rem
+}
+.tabbar label:hover{background:rgba(255,255,255,.1)}
+.panel{display:none;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;animation:panelIn .7s cubic-bezier(.2,.8,.2,1)}
+#f1:checked ~ .tabbar label[for=f1],#f2:checked ~ .tabbar label[for=f2],
+#f3:checked ~ .tabbar label[for=f3],#f4:checked ~ .tabbar label[for=f4]{
+  background:linear-gradient(135deg,var(--pink),var(--berry));border-color:transparent;color:#fff;box-shadow:0 10px 30px -10px rgba(236,111,152,.8)
+}
+#f1:checked ~ .panels .pn1,#f2:checked ~ .panels .pn2,#f3:checked ~ .panels .pn3,#f4:checked ~ .panels .pn4{display:grid}
+.stage-box{
+  position:relative;aspect-ratio:1;max-width:420px;width:100%;margin-inline:auto;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.18);display:grid;place-items:center
+}
+.stage-box::before{content:"";position:absolute;inset:-18px;border-radius:50%;border:1px dashed rgba(255,255,255,.22);animation:spin 40s linear infinite}
+.show{position:relative;width:0;height:0;font-size:92px;animation:bobSlow 6s ease-in-out infinite}
+.show .petal{animation:none;box-shadow:inset 0 -10px 16px rgba(0,0,0,.14)}
+.show .core{background:radial-gradient(circle at 40% 35%,var(--k1,#ffe08a),var(--k2,#f0a935) 70%)}
+.show.mari{--p1:#ffd36a;--p2:#f08a1c;--k1:#8a4b1a;--k2:#5a2f10}
+.show.mari .petal{width:.46em;left:-.23em;border-radius:50%}
+.show.cosm{--p1:#ffe1ec;--p2:#f47aa6;--k1:#ffe08a;--k2:#e8a21f}
+.show.cosm .petal{border-radius:12% 12% 50% 50%/10% 10% 60% 60%;width:.5em;left:-.25em}
+.show.zinn{--p1:#ffb0c9;--p2:#d8336f;--k1:#ffd25c;--k2:#c47a0d}
+.show.zinn .petal{border-radius:50% 50% 40% 40%/80% 80% 20% 20%}
+.show.alys{--p1:#ffffff;--p2:#e8d3f5;--k1:#ffe08a;--k2:#e0b13a}
+.show.alys .petal{width:.4em;left:-.2em;height:.8em;top:-.8em}
+.show.alys .petal:nth-child(odd){transform:rotate(calc(var(--i)*45deg + 22.5deg)) scale(.8)}
+.pdata h3{font-size:3rem;color:#fff;margin-bottom:12px}
+.pdata h3 small{display:block;font-family:var(--body);font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-bottom:10px;font-weight:500}
+.pdata p{opacity:.88;max-width:52ch;margin-bottom:28px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.facts div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px}
+.facts b{display:block;font-family:var(--display);font-size:1.5rem;color:#fff;font-weight:600;line-height:1.1}
+.facts span{font-size:.8rem;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+.note{margin-top:46px;text-align:center;font-size:.88rem;opacity:.65}
+
+/* ---------- PACKAGES ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px;align-items:stretch}
+.plan{
+  background:#fff;border-radius:var(--radius);padding:42px 36px;border:1px solid rgba(248,185,204,.6);position:relative;
+  display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s
+}
+.plan:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+.plan.pop{
+  background:linear-gradient(170deg,var(--pink),var(--berry) 70%,var(--deep));color:#ffeef3;border:none;
+  transform:scale(1.04);box-shadow:0 30px 60px -22px rgba(140,38,83,.8)
+}
+.plan.pop:hover{transform:scale(1.04) translateY(-10px)}
+.plan.pop h3,.plan.pop .price{color:#fff}
+.ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold);color:#4a2d00;font-weight:600;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 18px;border-radius:99px;white-space:nowrap}
+.plan h3{font-size:2.1rem}
+.plan .for{font-size:.92rem;opacity:.8;margin-bottom:22px}
+.price{font-family:var(--display);font-size:3.6rem;font-weight:700;color:var(--plum);line-height:1}
+.price small{font-family:var(--body);font-size:.9rem;font-weight:400;opacity:.8;margin-left:4px}
+.plan ul{list-style:none;margin:28px 0 34px;display:grid;gap:13px;flex:1}
+.plan li{display:flex;gap:12px;font-size:.96rem}
+.plan li::before{content:"✿";color:var(--pink);flex:none}
+.plan.pop li::before{color:#ffd3e1}
+.plan .btn{justify-content:center}
+.plan.pop .btn{background:#fff;color:var(--berry);box-shadow:none}
+.plan .btn-ghost{background:var(--blush)}
+
+/* ---------- TESTIMONIALS ---------- */
+.love{background:var(--blush)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+.quote{background:#fff;border-radius:var(--radius);padding:38px 34px;border:1px solid rgba(248,185,204,.55);position:relative}
+.quote:nth-child(2){margin-top:34px}
+.quote::before{content:"“";position:absolute;top:10px;right:26px;font-family:var(--display);font-size:7rem;line-height:1;color:var(--petal)}
+.stars{color:var(--gold);letter-spacing:4px;margin-bottom:14px}
+.quote p{font-family:var(--display);font-size:1.4rem;line-height:1.35;color:var(--plum);position:relative;margin-bottom:26px;font-weight:500}
+.who{display:flex;align-items:center;gap:14px;font-size:.9rem}
+.who span.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:1.4rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--pink),var(--berry))}
+.who b{display:block;color:var(--plum);font-weight:600}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.faq-list{display:grid;gap:14px}
+details{background:#fff;border:1px solid rgba(248,185,204,.7);border-radius:22px;padding:6px 26px;transition:.35s}
+details[open]{box-shadow:var(--shadow);background:linear-gradient(160deg,#fff,var(--blush))}
+summary{
+  list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-family:var(--display);font-size:1.4rem;font-weight:600;color:var(--plum);padding:16px 0
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--petal);color:var(--berry);display:grid;place-items:center;
+  font-family:var(--body);font-size:1.4rem;transition:.35s
+}
+details[open] summary::after{transform:rotate(135deg);background:var(--berry);color:#fff}
+details p{padding:0 0 20px;opacity:.88;max-width:60ch}
+
+/* ---------- ORDER ---------- */
+.order{padding-bottom:130px}
+.order-box{
+  border-radius:44px;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;
+  background:#fff;box-shadow:0 40px 80px -30px rgba(140,38,83,.5);border:1px solid var(--rose)
+}
+.order-side{
+  background:linear-gradient(160deg,var(--pink),var(--berry) 60%,var(--deep));color:#fff;padding:60px 48px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;gap:40px
+}
+.order-side h2{color:#fff;font-size:clamp(2.2rem,4vw,3.3rem)}
+.order-side h2 em{color:#ffd3e1}
+.order-side p{opacity:.9;margin-top:18px}
+.order-side .deco{position:absolute;right:-70px;bottom:-70px;width:300px;height:300px;font-size:150px;opacity:.22}
+.contact{display:grid;gap:14px;position:relative;z-index:1}
+.contact a{display:flex;align-items:center;gap:14px;font-weight:500}
+.contact .ic{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.contact svg{width:20px;height:20px}
+form{padding:60px 52px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+label.l{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--deep)}
+input.i,select.i,textarea.i{
+  font-family:inherit;font-size:1rem;color:var(--plum);padding:15px 18px;border-radius:16px;border:1.5px solid var(--rose);
+  background:var(--blush);outline:none;transition:.3s;width:100%
+}
+textarea.i{resize:vertical;min-height:110px}
+.i:focus{background:#fff;border-color:var(--pink);box-shadow:0 0 0 5px rgba(236,111,152,.18)}
+form .btn{grid-column:1/-1;justify-content:center;margin-top:6px}
+.fine{grid-column:1/-1;font-size:.82rem;opacity:.65;text-align:center}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--plum);color:#f5cfdc;padding:80px 0 34px;position:relative;overflow:hidden}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px}
+footer .logo{color:#fff;margin-bottom:18px}
+footer .logo i{color:var(--rose)}
+footer p{opacity:.8;max-width:38ch}
+footer h4{font-family:var(--display);font-size:1.4rem;color:#fff;margin-bottom:16px;font-weight:600}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.95rem}
+footer ul a{opacity:.8;transition:.3s}
+footer ul a:hover{opacity:1;color:#fff;padding-left:6px}
+.copy{margin-top:60px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;opacity:.7}
+.big-word{
+  position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);font-family:var(--display);font-weight:700;font-style:italic;
+  font-size:clamp(8rem,22vw,20rem);color:rgba(255,255,255,.04);white-space:nowrap;pointer-events:none;line-height:1
+}
+
+/* ---------- PHOTOS & CUSTOM GRAPHICS ---------- */
+.polaroid{
+  position:absolute;z-index:7;background:#fff;padding:8px 8px 30px;border-radius:6px;
+  box-shadow:0 20px 38px -14px rgba(61,20,40,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)
+}
+.polaroid::before{
+  content:"";position:absolute;top:-11px;left:50%;width:56px;height:18px;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(248,185,204,.8);box-shadow:0 2px 6px rgba(140,38,83,.18)
+}
+.polaroid img{width:120px;height:126px;object-fit:cover;border-radius:3px;background:linear-gradient(135deg,#ffd6e3,#f8b9cc)}
+.polaroid span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-family:var(--display);font-style:italic;font-size:1rem;color:var(--deep);font-weight:600}
+.pa{left:-13%;top:7%;transform:rotate(-7deg)}
+.pa:hover{transform:rotate(-2deg) scale(1.07)}
+.pb{right:-11%;bottom:5%;transform:rotate(6deg)}
+.pb:hover{transform:rotate(1deg) scale(1.07)}
+.seal{position:absolute;z-index:8;right:-8%;top:-4%;width:124px;height:124px;filter:drop-shadow(0 14px 20px rgba(140,38,83,.3))}
+.seal .spin{transform-origin:100px 100px;animation:spin 22s linear infinite}
+
+.wrap{position:relative;z-index:1}
+.sprig{position:absolute;width:130px;height:auto;aspect-ratio:2/3;color:var(--pink);opacity:.55;pointer-events:none;z-index:0}
+.sprig.s1{left:2%;top:90px}
+.sprig.s2{right:3%;top:140px;transform:scaleX(-1) rotate(8deg);width:110px}
+.sprig.s3{left:1%;top:70px;width:110px;transform:rotate(-8deg)}
+.sprig.s4{right:2%;bottom:60px;width:120px;transform:scaleX(-1) rotate(-6deg)}
+
+.grow-wrap{
+  margin-top:84px;background:linear-gradient(180deg,#fff,#fff7f9);border:1px solid rgba(248,185,204,.7);border-radius:38px;
+  padding:40px 34px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.grow-wrap::before{
+  content:"";position:absolute;top:-70px;right:-50px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,138,.55),transparent 68%)
+}
+.grow-wrap h3{text-align:center;font-size:clamp(1.8rem,3vw,2.5rem);position:relative}
+.grow-wrap h3 em{color:var(--berry);font-weight:500}
+.grow-wrap .cap{text-align:center;font-size:.92rem;opacity:.7;position:relative}
+.growstrip{width:100%;height:auto;margin-top:14px;position:relative}
+.growstrip .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+
+.gallery{background:radial-gradient(800px 420px at 8% 0,rgba(248,185,204,.35),transparent 62%)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:130px;gap:18px;margin-top:64px}
+.tile{
+  position:relative;border-radius:26px;overflow:hidden;margin:0;
+  background:linear-gradient(135deg,#ffd6e3,#f8b9cc);box-shadow:0 18px 40px -22px rgba(140,38,83,.55)
+}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.07)}
+.tile figcaption{
+  position:absolute;inset:auto 0 0 0;padding:50px 20px 16px;color:#fff;font-size:.92rem;line-height:1.35;
+  background:linear-gradient(180deg,transparent,rgba(61,20,40,.8));transform:translateY(8px);opacity:0;transition:.45s
+}
+.tile figcaption small{display:block;opacity:.75;font-size:.72rem;letter-spacing:.05em;margin-top:5px}
+.tile:hover figcaption{opacity:1;transform:none}
+@media (hover:none){.tile figcaption{opacity:1;transform:none}}
+.t1{grid-column:1/6;grid-row:1/4}
+.t2{grid-column:6/9;grid-row:1/4}
+.t3{grid-column:9/13;grid-row:1/3}
+.t5{grid-column:9/13;grid-row:3/4}
+.t6{grid-column:1/6;grid-row:4/6}
+.t7{grid-column:6/9;grid-row:4/6}
+.t4{grid-column:9/13;grid-row:4/6}
+.tile.art{display:grid;place-items:center;background:linear-gradient(160deg,#fff4f6,#ffd6e3)}
+.tile.art.t4{background:linear-gradient(160deg,#eaf6ec,#fff0f4)}
+.tile.art svg{width:88%;height:auto;max-height:92%;filter:drop-shadow(0 18px 22px rgba(140,38,83,.28))}
+.tile.art.t2 svg{animation:floaty 7s ease-in-out infinite}
+.tile.art .badge{
+  position:absolute;left:18px;top:16px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  background:#fff;color:var(--berry);padding:6px 14px;border-radius:99px
+}
+
+.shot{
+  position:absolute;z-index:2;right:-3%;bottom:0;width:46%;aspect-ratio:1;border-radius:50%;object-fit:cover;
+  border:6px solid rgba(255,255,255,.92);box-shadow:0 22px 40px -12px rgba(0,0,0,.55);
+  background:linear-gradient(135deg,#ffd6e3,#ec6f98);transition:transform .6s cubic-bezier(.2,.8,.2,1)
+}
+.stage-box:hover .shot{transform:scale(1.06) rotate(-3deg)}
+
+.order-side>*{position:relative;z-index:1}
+.order-side .bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;mix-blend-mode:overlay;z-index:0
+}
+.order-side .deco{z-index:0}
+.credits{margin-top:18px;font-size:.78rem;opacity:.5;max-width:90ch}
+.credits a{text-decoration:underline}
+
+@keyframes floaty{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-10px)}}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes stem{0%,10%{height:0}55%,92%{height:200px}98%,100%{height:0}}
+@keyframes leaf{0%,26%{transform:scale(0)}42%,90%{transform:scale(1)}97%,100%{transform:scale(0)}}
+@keyframes leafL{0%,32%{transform:scale(0) scaleX(-1) rotate(var(--r))}48%,90%{transform:scale(1) scaleX(-1) rotate(var(--r))}97%,100%{transform:scale(0) scaleX(-1) rotate(var(--r))}}
+@keyframes bloom{0%,50%{transform:scale(0)}58%{transform:scale(.5)}70%,90%{transform:scale(1)}97%,100%{transform:scale(0)}}
+@keyframes petal{0%,52%{transform:rotate(calc(var(--i)*45deg)) scale(.05)}72%,90%{transform:rotate(calc(var(--i)*45deg)) scale(1)}97%,100%{transform:rotate(calc(var(--i)*45deg)) scale(.05)}}
+@keyframes petalB{0%,52%{transform:rotate(calc(var(--i)*45deg + 22.5deg)) scale(.05)}72%,90%{transform:rotate(calc(var(--i)*45deg + 22.5deg)) scale(1)}97%,100%{transform:rotate(calc(var(--i)*45deg + 22.5deg)) scale(.05)}}
+@keyframes seed{0%,8%{transform:translateY(0) scale(1);opacity:1}18%{transform:translateY(8px) scale(.4);opacity:0}96%{transform:translateY(0) scale(.4);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes drop{0%{opacity:0;transform:translateY(0)}2%{opacity:1}14%{opacity:1;transform:translateY(300px)}16%,100%{opacity:0;transform:translateY(300px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes glow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.18);opacity:1}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(560px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes bobSlow{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fall{0%{transform:translate3d(0,-40px,0) rotate(0)}100%{transform:translate3d(90px,110vh,0) rotate(420deg)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes panelIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes track{0%{transform:translateY(0)}18%{transform:translateY(-20px)}40%{transform:translateY(-40px)}55%{transform:translateY(-60px)}}
+@keyframes rise{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+
+/* scroll reveal (only where supported; content stays visible otherwise) */
+@supports (animation-timeline:view()){
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1020px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero .lead{margin-inline:auto}
+  .cta,.proof{justify-content:center}
+  .scene-wrap{margin-top:30px}
+  .steps{grid-template-columns:repeat(2,1fr);gap:44px 22px}
+  .steps::before{display:none}
+  .grid3,.plans,.quotes{grid-template-columns:1fr;max-width:520px;margin-inline:auto}
+  .plan.pop{transform:none}.plan.pop:hover{transform:translateY(-10px)}
+  .quote:nth-child(2){margin-top:0}
+  .split{grid-template-columns:1fr}
+  .panel{grid-template-columns:1fr;gap:40px;text-align:center}
+  .pdata p{margin-inline:auto}
+  .faq-grid{grid-template-columns:1fr;gap:40px}
+  .order-box{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+}
+@media (max-width:820px){
+  .burger{display:grid}
+  .menu{
+    position:absolute;top:78px;left:3%;right:3%;flex-direction:column;gap:6px;padding:20px;border-radius:28px;
+    background:rgba(255,250,246,.97);backdrop-filter:blur(20px);border:1px solid var(--rose);box-shadow:var(--shadow);
+    opacity:0;visibility:hidden;transform:translateY(-12px);transition:.35s
+  }
+  .menu li{width:100%;text-align:center}
+  .menu a{display:block;padding:12px}
+  .menu .btn{justify-content:center}
+  #nav-toggle:checked ~ .menu{opacity:1;visibility:visible;transform:none}
+  #nav-toggle:checked ~ .burger span{background:transparent}
+  #nav-toggle:checked ~ .burger span::before{top:0;transform:rotate(45deg)}
+  #nav-toggle:checked ~ .burger span::after{top:0;transform:rotate(-45deg)}
+  .nav{position:relative}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  section{padding:80px 0}
+  .steps{grid-template-columns:1fr}
+  .card{padding:32px 26px}
+  .facts{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:38px 26px}
+  .order-side{padding:44px 28px}
+  .foot{grid-template-columns:1fr}
+  .float-card{display:none}
+  .hero h1{font-size:3.1rem}
+}
+@media (max-width:1020px){
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:210px}
+  .t1,.t2,.t3,.t4,.t5,.t6,.t7{grid-column:auto;grid-row:auto}
+  .t1{grid-column:1/-1;grid-row:span 2}
+  .pa{left:-2%}.pb{right:-2%}.seal{right:0}
+  .sprig{display:none}
+}
+@media (max-width:600px){
+  .polaroid,.seal{display:none}
+  .bento{grid-template-columns:1fr;grid-auto-rows:240px}
+  .t1{grid-row:span 2}
+  .shot{right:0;width:42%}
+  .grow-wrap{padding:30px 14px 14px;border-radius:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared hand-drawn SVG parts (gradients, flower head, leaf, sprig) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gSoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b6650"/><stop offset="1" stop-color="#5e3a2c"/></linearGradient>
+    <linearGradient id="gPet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc7d9"/><stop offset="1" stop-color="#ec6f98"/></linearGradient>
+    <linearGradient id="gPetD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa9c6"/><stop offset="1" stop-color="#d9487c"/></linearGradient>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd09c"/><stop offset="1" stop-color="#4d9060"/></linearGradient>
+    <radialGradient id="gCore" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a935"/></radialGradient>
+    <g id="head">
+      <g fill="url(#gPetD)">
+        <ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(22.5)"/><ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(67.5)"/>
+        <ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(112.5)"/><ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(157.5)"/>
+        <ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(202.5)"/><ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(247.5)"/>
+        <ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(292.5)"/><ellipse cx="0" cy="-20" rx="10" ry="18" transform="rotate(337.5)"/>
+      </g>
+      <g fill="url(#gPet)" stroke="#d9487c" stroke-opacity=".25">
+        <ellipse cx="0" cy="-22" rx="11" ry="20"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(90)"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(180)"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(270)"/><ellipse cx="0" cy="-22" rx="11" ry="20" transform="rotate(315)"/>
+      </g>
+      <circle r="11" fill="url(#gCore)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+      <circle cx="-3" cy="-3" r="2" fill="#c47a0d" opacity=".5"/><circle cx="3" cy="2" r="1.6" fill="#c47a0d" opacity=".5"/><circle cx="-1" cy="4" r="1.4" fill="#c47a0d" opacity=".5"/>
+    </g>
+    <g id="leafR">
+      <path d="M0 0 C 14 -22 40 -26 56 -14 C 44 4 18 10 0 0Z" fill="url(#gLeaf)"/>
+      <path d="M4 -2 C 20 -10 36 -14 50 -14" stroke="#3f7d52" stroke-width="1.5" fill="none" opacity=".6" stroke-linecap="round"/>
+    </g>
+    <symbol id="sprig" viewBox="0 0 200 300">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M100 292 C 88 230 124 170 102 100 C 92 64 112 34 118 14"/>
+        <path d="M97 236 C 70 232 48 214 40 186 C 68 188 90 206 97 236Z" fill="currentColor" fill-opacity=".14"/>
+        <path d="M104 196 C 132 192 154 174 162 146 C 134 148 112 166 104 196Z" fill="currentColor" fill-opacity=".14"/>
+        <path d="M99 150 C 74 146 56 130 50 106 C 74 108 92 124 99 150Z" fill="currentColor" fill-opacity=".14"/>
+        <path d="M104 112 C 128 108 142 92 146 70 C 124 72 110 88 104 112Z" fill="currentColor" fill-opacity=".14"/>
+      </g>
+      <g transform="translate(118 22)" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="2">
+        <ellipse cx="0" cy="-12" rx="7" ry="12"/><ellipse cx="0" cy="-12" rx="7" ry="12" transform="rotate(72)"/><ellipse cx="0" cy="-12" rx="7" ry="12" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-12" rx="7" ry="12" transform="rotate(216)"/><ellipse cx="0" cy="-12" rx="7" ry="12" transform="rotate(288)"/>
+        <circle r="4.500" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo" aria-label="Bloom Dawat home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <g transform="translate(16 15)">
+          <g fill="#ec6f98">
+            <ellipse cx="0" cy="-8" rx="4.4" ry="7"/>
+            <ellipse cx="0" cy="-8" rx="4.4" ry="7" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-8" rx="4.4" ry="7" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-8" rx="4.4" ry="7" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-8" rx="4.4" ry="7" transform="rotate(288)"/>
+          </g>
+          <circle r="4" fill="#f2b84b"/>
+        </g>
+      </svg>
+      Bloom <i>Dawat</i>
+    </a>
+    <input type="checkbox" id="nav-toggle" aria-label="Toggle menu">
+    <label for="nav-toggle" class="burger" aria-hidden="true"><span></span></label>
+    <ul class="menu">
+      <li><a href="#idea">The Idea</a></li>
+      <li><a href="#how">How it Grows</a></li>
+      <li><a href="#designs">Designs</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#flowers">Flowers</a></li>
+      <li><a href="#plans">Packages</a></li>
+      <li><a class="btn btn-primary" href="#order">Order Favours</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="petals-fall" aria-hidden="true">
+    <i style="--x:6%;--s:14px;--t:14s;--d:0s"></i>
+    <i style="--x:18%;--s:10px;--t:18s;--d:-6s"></i>
+    <i style="--x:30%;--s:16px;--t:16s;--d:-3s"></i>
+    <i style="--x:44%;--s:11px;--t:20s;--d:-11s"></i>
+    <i style="--x:58%;--s:15px;--t:15s;--d:-8s"></i>
+    <i style="--x:70%;--s:9px;--t:19s;--d:-2s"></i>
+    <i style="--x:82%;--s:13px;--t:17s;--d:-13s"></i>
+    <i style="--x:93%;--s:12px;--t:21s;--d:-5s"></i>
+  </div>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="pill"><b>New</b> Plantable seed-paper favours</span>
+      <h1>Favours that <em>bloom</em>,<br>not <span class="squiggle">get binned.
+        <svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 20 0, 30 16, 50 8 S 80 0, 100 8 S 140 16, 160 8 S 190 2, 198 8" fill="none" stroke="#ec6f98" stroke-width="3.5" stroke-linecap="round"/></svg>
+      </span></h1>
+      <p class="lead">Bloom Dawat turns your wedding favours into seed-embedded paper cards. Your guests plant them, water them, and weeks later your celebration grows back as real flowers in their homes.</p>
+      <div class="cta">
+        <a href="#order" class="btn btn-primary">Plan my favours
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#how" class="btn btn-ghost">See how it grows</a>
+      </div>
+      <div class="proof">
+        <div class="avatars" aria-hidden="true"><span>🌸</span><span>🌼</span><span>🌷</span><span>🪻</span></div>
+        <div><strong>Made for every dawat</strong><br>Nikkah · Mehndi · Barat · Walima</div>
+      </div>
+    </div>
+
+    <div class="scene-wrap">
+      <div class="scene" role="img" aria-label="Animation of a seed growing into a pink flower">
+        <div class="stage"><span class="track">
+          <span>Seed</span><span>Sprout</span><span>Growing</span><span>Bloom!</span>
+        </span></div>
+        <div class="cloud c1"></div><div class="cloud c2"></div>
+        <i class="drop"></i><i class="drop"></i><i class="drop"></i>
+        <div class="seed"></div>
+        <div class="plant">
+          <div class="stem">
+            <div class="leaf l"></div>
+            <div class="leaf r"></div>
+            <div class="flower">
+              <span class="petal back" style="--i:0"></span><span class="petal back" style="--i:1"></span><span class="petal back" style="--i:2"></span><span class="petal back" style="--i:3"></span>
+              <span class="petal back" style="--i:4"></span><span class="petal back" style="--i:5"></span><span class="petal back" style="--i:6"></span><span class="petal back" style="--i:7"></span>
+              <span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span>
+              <span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="petal" style="--i:7"></span>
+              <span class="core"></span>
+            </div>
+          </div>
+        </div>
+        <div class="soil"></div>
+      </div>
+
+      <div class="float-card fc1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10M12 10c0-4 3-7 8-7 0 5-3 8-8 8zM12 14c0-3-2-5-6-5 0 4 2 6 6 6z"/></svg></span>
+        <span><b>Zero waste</b>Paper + seeds, 100% plantable</span>
+      </div>
+      <div class="float-card fc2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.2 3.4 5 6.6 5c2 0 3.5 1 5.4 3 1.9-2 3.4-3 5.4-3 3.2 0 5.4 3.200 4 6.700C19.500 16.400 12 21 12 21z"/></svg></span>
+        <span><b>Memories that grow</b>Every guest, one bloom</span>
+      </div>
+
+      <div class="polaroid pa">
+        <img src="https://images.unsplash.com/photo-1761530864718-d62676282d4c?auto=format&fit=crop&w=400&q=75" alt="Pink cosmos flowers in bloom" loading="lazy">
+        <span>cosmos</span>
+      </div>
+      <div class="polaroid pb">
+        <img src="https://images.unsplash.com/photo-1779085031158-a2519daf9747?auto=format&fit=crop&w=400&q=75" alt="Hands planting a small seedling in dark soil" loading="lazy">
+        <span>plant me</span>
+      </div>
+
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Plant it, water it, watch it bloom">
+        <defs><path id="sealCircle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+        <circle cx="100" cy="100" r="97" fill="#fff"/>
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#f8b9cc" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <g class="spin">
+          <text font-family="Jost, sans-serif" font-size="14.500" font-weight="500" fill="#c23d72" textLength="456" lengthAdjust="spacing"><textPath href="#sealCircle">PLANT IT · WATER IT · WATCH IT BLOOM · </textPath></text>
+        </g>
+        <use href="#head" transform="translate(100 100) scale(.95)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Plantable seed paper</span><span>Custom names &amp; dates</span><span>Nikkah favours</span><span>Mehndi favours</span><span>Walima favours</span><span>Eco-friendly dawat</span>
+    <span>Plantable seed paper</span><span>Custom names &amp; dates</span><span>Nikkah favours</span><span>Mehndi favours</span><span>Walima favours</span><span>Eco-friendly dawat</span>
+  </div>
+</div>
+
+<!-- ============ IDEA ============ -->
+<section class="idea" id="idea">
+  <svg class="sprig s1" aria-hidden="true"><use href="#sprig"/></svg>
+  <svg class="sprig s2" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">The Idea</span>
+      <h2>A favour should be <em>remembered</em>,<br>not forgotten in a drawer.</h2>
+      <p class="lead" style="margin-top:22px">Most wedding favours are admired for a day and then thrown away. We wanted a thank-you that keeps giving back long after the last guest has gone home.</p>
+    </div>
+
+    <div class="split">
+      <article class="card old reveal">
+        <span class="tag">The usual favour</span>
+        <h3>Looks pretty. Gets tossed.</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Plastic wrap, foil and packaging that ends up in the bin</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Trinkets guests don't need and rarely keep</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Forgotten within a week of the dawat</li>
+        </ul>
+      </article>
+
+      <article class="card new reveal">
+        <span class="tag">Bloom Dawat</span>
+        <h3>Looks pretty. Grows beautiful.</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Handcrafted paper with wildflower seeds pressed inside</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>Your names, your date, your colours, printed on the card</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>A living reminder of your day on every guest's balcony or garden</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW ============ -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">How it grows</span>
+      <h2>From a card in the hand<br>to a <em>flower in the pot</em></h2>
+    </div>
+
+    <div class="steps">
+      <article class="step reveal">
+        <span class="num">STEP 01</span>
+        <div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="6" width="30" height="36" rx="4"/><path d="M16 16h16M16 23h10"/><circle cx="31" cy="33" r="1.600" fill="currentColor"/><circle cx="21" cy="34" r="1.600" fill="currentColor"/></svg></div>
+        <h3>Receive</h3>
+        <p>Guests get a pretty seed-paper card carrying your names and a warm thank-you.</p>
+      </article>
+      <article class="step reveal">
+        <span class="num">STEP 02</span>
+        <div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28h32l-4 14H12z"/><path d="M24 26V16M24 16c0-4 3-6 7-6 0 4-3 6-7 6zM24 20c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></div>
+        <h3>Plant</h3>
+        <p>Tear it up, press it into a pot or garden soil, and cover with a thin layer of earth.</p>
+      </article>
+      <article class="step reveal">
+        <span class="num">STEP 03</span>
+        <div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6s-11 12.500-11 21a11 11 0 0022 0C35 18.500 24 6 24 6z"/><path d="M18 28a6 6 0 006 6"/></svg></div>
+        <h3>Water</h3>
+        <p>Keep the soil gently moist in a sunny spot. Tiny green sprouts appear in a week or two.</p>
+      </article>
+      <article class="step reveal">
+        <span class="num">STEP 04</span>
+        <div class="art"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="4"/><path d="M24 10c3 0 4 3 4 5M24 26c-3 0-4-3-4-5M16 18c0-3 3-4 5-4M32 18c0 3-3 4-5 4M18 12c2-2 5-1 6 1M30 24c-2 2-5 1-6-1"/><path d="M24 26v16M24 36c-5 0-8-3-8-7 5 0 8 3 8 7zM24 33c4 0 7-2 7-6-4 0-7 2-7 6z"/></svg></div>
+        <h3>Bloom</h3>
+        <p>Weeks later, your celebration opens in colour, a flower with your story in it.</p>
+      </article>
+    </div>
+
+    <div class="grow-wrap reveal">
+      <h3>One little seed, <em>four little miracles</em></h3>
+      <p class="cap">An illustration of the journey every Bloom Dawat favour takes</p>
+      <svg class="growstrip" viewBox="0 0 960 290" role="img" aria-label="Four stages: seed in soil, sprout, bud, and open pink flower">
+        <g fill="none" stroke="#f8b9cc" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="2 9">
+          <path d="M205 196 q35 -28 70 0"/><path d="M445 196 q35 -28 70 0"/><path d="M685 196 q35 -28 70 0"/>
+        </g>
+
+        <!-- 1 seed -->
+        <g transform="translate(120 232)">
+          <path d="M-74 0 Q0 -42 74 0Z" fill="url(#gSoil)"/>
+          <g fill="#3c2318" opacity=".4"><circle cx="-34" cy="-8" r="3"/><circle cx="22" cy="-12" r="2.500"/><circle cx="44" cy="-5" r="2"/><circle cx="-8" cy="-4" r="2"/></g>
+          <ellipse cx="0" cy="-44" rx="8" ry="12" fill="#b8864f" transform="rotate(24 0 -44)"/>
+          <ellipse cx="-2" cy="-48" rx="2.500" ry="4" fill="#e9c995" transform="rotate(24 0 -44)"/>
+          <g stroke="#8c2653" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"><path d="M0 -76 V -140"/></g>
+        </g>
+        <!-- 2 sprout -->
+        <g transform="translate(360 232)">
+          <path d="M-74 0 Q0 -42 74 0Z" fill="url(#gSoil)"/>
+          <g class="sway">
+            <path d="M0 -20 C 3 -46 -3 -62 0 -86" fill="none" stroke="#5f9d6e" stroke-width="5" stroke-linecap="round"/>
+            <use href="#leafR" transform="translate(1 -72) scale(.62) rotate(-14)"/>
+            <use href="#leafR" transform="translate(-1 -82) scale(-.52 .52) rotate(-14)"/>
+          </g>
+        </g>
+        <!-- 3 bud -->
+        <g transform="translate(600 232)">
+          <path d="M-74 0 Q0 -42 74 0Z" fill="url(#gSoil)"/>
+          <g class="sway">
+            <path d="M0 -20 C 4 -70 -4 -118 0 -146" fill="none" stroke="#5f9d6e" stroke-width="5" stroke-linecap="round"/>
+            <use href="#leafR" transform="translate(2 -62) scale(.8) rotate(-12)"/>
+            <use href="#leafR" transform="translate(-2 -98) scale(-.7 .7) rotate(-12)"/>
+            <path d="M0 -142 C -17 -154 -15 -180 0 -192 C 15 -180 17 -154 0 -142Z" fill="url(#gPet)"/>
+            <path d="M0 -142 C -8 -156 -6 -176 0 -192" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+            <path d="M0 -140 C -16 -144 -20 -158 -13 -168 C -7 -158 -3 -150 0 -140Z" fill="#5f9d6e"/>
+            <path d="M0 -140 C 16 -144 20 -158 13 -168 C 7 -158 3 -150 0 -140Z" fill="#5f9d6e"/>
+          </g>
+        </g>
+        <!-- 4 bloom -->
+        <g transform="translate(840 232)">
+          <path d="M-74 0 Q0 -42 74 0Z" fill="url(#gSoil)"/>
+          <g class="sway">
+            <path d="M0 -20 C 4 -80 -4 -140 0 -166" fill="none" stroke="#5f9d6e" stroke-width="5.500" stroke-linecap="round"/>
+            <use href="#leafR" transform="translate(2 -68) scale(.95) rotate(-12)"/>
+            <use href="#leafR" transform="translate(-2 -108) scale(-.85 .85) rotate(-12)"/>
+            <use href="#head" transform="translate(0 -176) scale(1.05)"/>
+          </g>
+        </g>
+
+        <g font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="27" fill="#8c2653" text-anchor="middle" font-weight="600">
+          <text x="120" y="274">1 · Plant</text><text x="360" y="274">2 · Sprout</text><text x="600" y="274">3 · Bud</text><text x="840" y="274">4 · Bloom</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGNS ============ -->
+<section id="designs">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Signature designs</span>
+      <h2>Pick a card that <em>feels like you</em></h2>
+      <p class="lead" style="margin-top:20px">Every design is fully customisable: names, date, colours, message and event. The speckles you see are the real seeds.</p>
+    </div>
+
+    <div class="grid3">
+      <article class="fav reveal">
+        <div class="paper p1">
+          <div class="mini">
+            <div class="small">Nikkah</div>
+            <div class="names">Ayesha<em>&amp;</em>Hamza</div>
+            <div class="date">14 · 02 · 2027</div>
+          </div>
+          <span class="plant-me">Plant me 🌱</span>
+        </div>
+        <div class="info"><div><h3>Gulabi Nikkah</h3><p>Soft rose, gold-free and elegant</p></div><span class="chip">Cosmos mix</span></div>
+      </article>
+
+      <article class="fav reveal">
+        <div class="paper p2">
+          <div class="mini">
+            <div class="small">Mehndi</div>
+            <div class="names">Sana<em>&amp;</em>Bilal</div>
+            <div class="date">12 · 02 · 2027</div>
+          </div>
+          <span class="plant-me">Plant me 🌱</span>
+        </div>
+        <div class="info"><div><h3>Genda Mehndi</h3><p>Warm marigold glow for lively nights</p></div><span class="chip">Marigold</span></div>
+      </article>
+
+      <article class="fav reveal">
+        <div class="paper p3">
+          <div class="mini">
+            <div class="small">Walima</div>
+            <div class="names">Mahnoor<em>&amp;</em>Daniyal</div>
+            <div class="date">16 · 02 · 2027</div>
+          </div>
+          <span class="plant-me">Plant me 🌱</span>
+        </div>
+        <div class="info"><div><h3>Sabz Walima</h3><p>Fresh sage tones, garden-party feel</p></div><span class="chip">Wildflower mix</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <svg class="sprig s3" aria-hidden="true"><use href="#sprig"/></svg>
+  <svg class="sprig s4" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Moments</span>
+      <h2>A little <em>garden</em> of inspiration</h2>
+      <p class="lead" style="margin-top:20px">The colours of your celebration, in real flowers, real soil and the little details we draw ourselves.</p>
+    </div>
+
+    <div class="bento reveal">
+      <figure class="tile t1">
+        <img src="https://images.unsplash.com/photo-1677768062220-32f1658715c4?auto=format&fit=crop&w=1000&q=75" alt="A bride holding a bouquet of pink and white flowers" loading="lazy">
+        <figcaption>Pink and white, the shades your favours will bloom in<small>Photo: Thomas Beaman / Unsplash</small></figcaption>
+      </figure>
+
+      <figure class="tile art t2">
+        <span class="badge">Our packet</span>
+        <svg viewBox="0 0 270 400" role="img" aria-label="Illustrated Bloom Dawat seed packet">
+          <rect x="38" y="24" width="194" height="352" rx="12" fill="#fff"/>
+          <rect x="38" y="24" width="194" height="30" rx="12" fill="#f8b9cc"/>
+          <rect x="38" y="42" width="194" height="12" fill="#f8b9cc"/>
+          <path d="M44 40 H226" stroke="#ec6f98" stroke-width="14" stroke-dasharray="2 4" opacity=".55"/>
+          <path d="M66 236 V120 a69 69 0 0 1 138 0 V236Z" fill="#ffe3ec" stroke="#f8b9cc" stroke-width="2"/>
+          <circle cx="205" cy="90" r="16" fill="#ffe08a" opacity=".85"/>
+          <path d="M66 236 q35 -26 69 -8 q36 -20 69 8Z" fill="#8fd09c" opacity=".55"/>
+          <g fill="none" stroke="#5f9d6e" stroke-width="3.500" stroke-linecap="round">
+            <path d="M135 230 C 136 200 132 176 135 150"/><path d="M98 232 C 100 214 96 204 98 190"/><path d="M174 232 C 172 216 176 206 174 194"/>
+          </g>
+          <use href="#leafR" transform="translate(136 206) scale(.5) rotate(-10)"/>
+          <use href="#leafR" transform="translate(134 214) scale(-.45 .45) rotate(-10)"/>
+          <use href="#head" transform="translate(135 138) scale(.95)"/>
+          <use href="#head" transform="translate(98 184) scale(.5)"/>
+          <use href="#head" transform="translate(174 188) scale(.46)"/>
+          <text x="135" y="276" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="34" font-style="italic" font-weight="700" fill="#3d1428">Bloom Dawat</text>
+          <text x="135" y="298" text-anchor="middle" font-family="Jost, sans-serif" font-size="9.500" letter-spacing="3.500" font-weight="500" fill="#c23d72">WEDDING SEED PAPER</text>
+          <path d="M96 312 H174" stroke="#f8b9cc" stroke-width="2" stroke-linecap="round"/>
+          <text x="135" y="338" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="19" font-style="italic" fill="#8c2653">plant · water · bloom</text>
+          <g fill="#8d5a2b" opacity=".8">
+            <ellipse cx="62" cy="352" rx="3" ry="4.500" transform="rotate(20 62 352)"/><ellipse cx="82" cy="360" rx="2.500" ry="4" transform="rotate(-30 82 360)"/>
+            <ellipse cx="188" cy="358" rx="3" ry="4.500" transform="rotate(35 188 358)"/><ellipse cx="208" cy="350" rx="2.500" ry="4" transform="rotate(-10 208 350)"/>
+          </g>
+        </svg>
+      </figure>
+
+      <figure class="tile t3">
+        <img src="https://images.unsplash.com/photo-1779085031158-a2519daf9747?auto=format&fit=crop&w=900&q=75" alt="Hands planting a small green seedling in dark soil" loading="lazy">
+        <figcaption>Step two: press it gently into the soil<small>Photo: Elly M / Unsplash</small></figcaption>
+      </figure>
+
+      <figure class="tile t5">
+        <img src="https://images.unsplash.com/photo-1773126319369-c74bfc1c8256?auto=format&fit=crop&w=900&q=75" alt="A field of pink cosmos flowers under a cloudy sky" loading="lazy">
+        <figcaption>A cosmos meadow, the dream outcome<small>Photo: 雙 film / Unsplash</small></figcaption>
+      </figure>
+
+      <figure class="tile t6">
+        <img src="https://images.unsplash.com/photo-1692054631975-a734715f4a79?auto=format&fit=crop&w=1000&q=75" alt="A field of blooming yellow and orange marigold flowers" loading="lazy">
+        <figcaption>Marigold gold for mehndi nights<small>Photo: Ksenia Pixelesse / Unsplash</small></figcaption>
+      </figure>
+
+      <figure class="tile t7">
+        <img src="https://images.unsplash.com/photo-1782038522695-12ecda5b5e6d?auto=format&fit=crop&w=800&q=75" alt="Hands arranging a bouquet of pink and white flowers" loading="lazy">
+        <figcaption>Made with care, by hand<small>Photo: Volodymyr Lymariev / Unsplash</small></figcaption>
+      </figure>
+
+      <figure class="tile art t4">
+        <span class="badge">Our packaging</span>
+        <svg viewBox="0 0 360 260" role="img" aria-label="Illustrated favour: kraft sleeve with a seed paper card and pink ribbon">
+          <ellipse cx="180" cy="244" rx="130" ry="9" fill="#3d1428" opacity=".12"/>
+          <g transform="rotate(-6 180 120)">
+            <rect x="112" y="14" width="136" height="170" rx="8" fill="#ffe3ec" stroke="#f8b9cc" stroke-width="2"/>
+            <rect x="122" y="24" width="116" height="150" rx="5" fill="none" stroke="#ec6f98" stroke-opacity=".45"/>
+            <g fill="#8d5a2b" opacity=".6"><circle cx="134" cy="40" r="2.200"/><circle cx="214" cy="52" r="2"/><circle cx="144" cy="150" r="2.200"/><circle cx="222" cy="138" r="2"/><circle cx="196" cy="34" r="1.600"/></g>
+            <text x="180" y="62" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.500" letter-spacing="3" fill="#c23d72">WALIMA</text>
+            <text x="180" y="94" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="27" font-weight="700" fill="#3d1428">Ayesha</text>
+            <text x="180" y="114" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="18" font-style="italic" fill="#c23d72">&amp; Hamza</text>
+            <use href="#head" transform="translate(180 148) scale(.5)"/>
+          </g>
+          <path d="M70 112 H290 a10 10 0 0 1 10 10 V226 a14 14 0 0 1 -14 14 H74 a14 14 0 0 1 -14 -14 V122 a10 10 0 0 1 10 -10Z" fill="#d9b48a"/>
+          <path d="M60 122 a10 10 0 0 1 10 -10 H290 a10 10 0 0 1 10 10 V138 H60Z" fill="#c9a272"/>
+          <path d="M60 138 H300" stroke="#fff" stroke-opacity=".35" stroke-dasharray="6 6" stroke-width="2"/>
+          <g fill="#b08558" opacity=".35"><circle cx="92" cy="180" r="2"/><circle cx="120" cy="206" r="1.600"/><circle cx="244" cy="196" r="2"/><circle cx="268" cy="168" r="1.600"/><circle cx="226" cy="222" r="1.800"/></g>
+          <rect x="168" y="112" width="24" height="128" fill="#ec6f98"/>
+          <rect x="168" y="112" width="6" height="128" fill="#fff" opacity=".25"/>
+          <g transform="translate(180 154)">
+            <path d="M0 0 C -26 -30 -64 -26 -58 0 C -64 24 -26 26 0 0Z" fill="url(#gPetD)"/>
+            <path d="M0 0 C 26 -30 64 -26 58 0 C 64 24 26 26 0 0Z" fill="url(#gPetD)"/>
+            <path d="M0 0 C -18 -18 -42 -16 -40 0 C -42 14 -18 16 0 0Z" fill="url(#gPet)"/>
+            <path d="M0 0 C 18 -18 42 -16 40 0 C 42 14 18 16 0 0Z" fill="url(#gPet)"/>
+            <circle r="9" fill="#d9487c"/>
+            <path d="M-4 8 C -14 34 -22 48 -30 62 M4 8 C 14 34 22 48 30 62" fill="none" stroke="#d9487c" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(262 172) rotate(10)">
+            <rect x="-30" y="0" width="60" height="38" rx="5" fill="#fff"/>
+            <circle cx="0" cy="-2" r="3" fill="#ec6f98"/>
+            <text x="0" y="24" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14.500" font-style="italic" font-weight="700" fill="#5f9d6e">plant me</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOWERS (CSS-only tabs) ============ -->
+<section class="flowers" id="flowers">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">What will bloom</span>
+      <h2>Choose the <em>flower</em> your guests will grow</h2>
+    </div>
+
+    <div class="tabs">
+      <input type="radio" name="fl" id="f1" checked>
+      <input type="radio" name="fl" id="f2">
+      <input type="radio" name="fl" id="f3">
+      <input type="radio" name="fl" id="f4">
+
+      <div class="tabbar">
+        <label for="f1">Marigold</label>
+        <label for="f2">Cosmos</label>
+        <label for="f3">Zinnia</label>
+        <label for="f4">Sweet Alyssum</label>
+      </div>
+
+      <div class="panels">
+        <!-- Marigold -->
+        <div class="panel pn1">
+          <div class="stage-box">
+            <img class="shot" src="https://images.unsplash.com/photo-1754493932629-686da853e6b4?auto=format&fit=crop&w=500&q=75" alt="Orange marigold flower with morning dew" loading="lazy">
+            <div class="show mari">
+              <span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span>
+              <span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="petal" style="--i:7"></span><span class="core"></span>
+            </div>
+          </div>
+          <div class="pdata">
+            <h3><small>Genda · the festive one</small>Marigold</h3>
+            <p>The golden flower of every Pakistani celebration, from mehndi garlands to doorways. Bright, cheerful and easy for first-time gardeners.</p>
+            <div class="facts">
+              <div><b>Easy</b><span>Care level</span></div>
+              <div><b>Full sun</b><span>Light</span></div>
+              <div><b>Gold &amp; orange</b><span>Colour</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Cosmos -->
+        <div class="panel pn2">
+          <div class="stage-box">
+            <img class="shot" src="https://images.unsplash.com/photo-1761530864718-d62676282d4c?auto=format&fit=crop&w=500&q=75" alt="Pink cosmos flowers blooming in a garden" loading="lazy">
+            <div class="show cosm">
+              <span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span>
+              <span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="petal" style="--i:7"></span><span class="core"></span>
+            </div>
+          </div>
+          <div class="pdata">
+            <h3><small>Soft &amp; romantic</small>Cosmos</h3>
+            <p>Delicate, airy blooms in blush and rose that sway in the breeze. A natural match for pink wedding themes and a favourite of garden butterflies.</p>
+            <div class="facts">
+              <div><b>Easy</b><span>Care level</span></div>
+              <div><b>Full sun</b><span>Light</span></div>
+              <div><b>Pink &amp; white</b><span>Colour</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Zinnia -->
+        <div class="panel pn3">
+          <div class="stage-box">
+            <img class="shot" src="https://images.unsplash.com/photo-1716217419474-c22062a4228a?auto=format&fit=crop&w=500&q=75" alt="A bright pink zinnia flower with a yellow center" loading="lazy">
+            <div class="show zinn">
+              <span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span>
+              <span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="petal" style="--i:7"></span><span class="core"></span>
+            </div>
+          </div>
+          <div class="pdata">
+            <h3><small>Bold &amp; long-lasting</small>Zinnia</h3>
+            <p>Big, bright, generous flowers that keep coming all season. Perfect for guests who want colour on the balcony fast.</p>
+            <div class="facts">
+              <div><b>Easy</b><span>Care level</span></div>
+              <div><b>Full sun</b><span>Light</span></div>
+              <div><b>Hot pink mix</b><span>Colour</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Alyssum -->
+        <div class="panel pn4">
+          <div class="stage-box">
+            <img class="shot" src="https://images.unsplash.com/photo-1698268509868-7f792c99a387?auto=format&fit=crop&w=500&q=75" alt="A field of white alyssum flowers" loading="lazy">
+            <div class="show alys">
+              <span class="petal" style="--i:0"></span><span class="petal" style="--i:1"></span><span class="petal" style="--i:2"></span><span class="petal" style="--i:3"></span>
+              <span class="petal" style="--i:4"></span><span class="petal" style="--i:5"></span><span class="petal" style="--i:6"></span><span class="petal" style="--i:7"></span><span class="core"></span>
+            </div>
+          </div>
+          <div class="pdata">
+            <h3><small>Tiny &amp; fragrant</small>Sweet Alyssum</h3>
+            <p>Clouds of small, honey-scented flowers that fill a pot beautifully. A gentle, pretty choice for compact spaces and window ledges.</p>
+            <div class="facts">
+              <div><b>Easy</b><span>Care level</span></div>
+              <div><b>Sun / part shade</b><span>Light</span></div>
+              <div><b>White &amp; lilac</b><span>Colour</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Seed varieties can change with the season. We'll confirm your exact mix when you order.</p>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<section id="plans">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Packages</span>
+      <h2>Simple pricing for <em>every dawat</em></h2>
+      <p class="lead" style="margin-top:20px">Prices are per favour card. The more guests you have, the lower it gets.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan reveal">
+        <h3>Nikkah Intimate</h3>
+        <p class="for">For small, close-family gatherings</p>
+        <div class="price">Rs 180<small>/ card</small></div>
+        <ul>
+          <li>50 to 100 seed-paper cards</li>
+          <li>Choose from 3 ready designs</li>
+          <li>Names &amp; date printed</li>
+          <li>Planting instructions card</li>
+        </ul>
+        <a href="#order" class="btn btn-ghost">Choose Intimate</a>
+      </article>
+
+      <article class="plan pop reveal">
+        <span class="ribbon">Most loved</span>
+        <h3>Shaadi Classic</h3>
+        <p class="for">For the full wedding celebration</p>
+        <div class="price">Rs 150<small>/ card</small></div>
+        <ul>
+          <li>150 to 300 seed-paper cards</li>
+          <li>Custom colours &amp; message</li>
+          <li>Eco kraft sleeve with ribbon</li>
+          <li>Choose your flower mix</li>
+          <li>Free design preview</li>
+        </ul>
+        <a href="#order" class="btn">Choose Classic</a>
+      </article>
+
+      <article class="plan reveal">
+        <h3>Grand Dawat</h3>
+        <p class="for">For big families and multi-day events</p>
+        <div class="price">Rs 125<small>/ card</small></div>
+        <ul>
+          <li>300+ seed-paper cards</li>
+          <li>Separate design per event</li>
+          <li>Gift-ready boxed packaging</li>
+          <li>Priority production slot</li>
+        </ul>
+        <a href="#order" class="btn btn-ghost">Choose Grand</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOVE ============ -->
+<section class="love" id="love">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Kind words</span>
+      <h2>Guests <em>still</em> send us<br>photos of their flowers</h2>
+    </div>
+    <div class="quotes">
+      <article class="quote reveal">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>Everyone at the mehndi asked where the favours were from. Months later my cousins are still sending me their marigold pictures.</p>
+        <div class="who"><span class="av">S</span><div><b>Sana R.</b>Bride, Lahore</div></div>
+      </article>
+      <article class="quote reveal">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>We didn't want more plastic at our walima. These felt personal and thoughtful, and my mother loved watching hers grow.</p>
+        <div class="who"><span class="av">D</span><div><b>Daniyal M.</b>Groom, Karachi</div></div>
+      </article>
+      <article class="quote reveal">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>The pink design matched our decor perfectly. A favour that actually becomes something beautiful. Absolutely worth it.</p>
+        <div class="who"><span class="av">A</span><div><b>Ayesha K.</b>Bride, Islamabad</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Little things <em>you may wonder</em></h2>
+      <p class="lead" style="margin-top:22px">Can't find your answer? Message us and we'll gladly help you plan.</p>
+      <a href="#order" class="btn btn-primary" style="margin-top:30px">Ask us anything</a>
+    </div>
+    <div class="faq-list reveal">
+      <details open>
+        <summary>What exactly is seed paper?</summary>
+        <p>It's handmade paper made from recycled fibres with flower seeds mixed in. Instead of throwing it away, you plant it and the seeds sprout through the soil.</p>
+      </details>
+      <details>
+        <summary>How should guests plant it?</summary>
+        <p>Place the card on moist soil in a pot or garden bed, cover it lightly with a thin layer of soil, water gently, and keep it somewhere sunny. We include simple instructions with every order.</p>
+      </details>
+      <details>
+        <summary>Can you print our names and wedding date?</summary>
+        <p>Yes. Every card can carry your names, date, event, message and colours. We'll send you a design preview to approve before anything is made.</p>
+      </details>
+      <details>
+        <summary>How early should we order?</summary>
+        <p>Handmade paper needs time to dry and cure, so we suggest ordering 4 to 6 weeks before your event. Tight on time? Write to us and we'll see what's possible.</p>
+      </details>
+      <details>
+        <summary>Do you deliver outside my city?</summary>
+        <p>We can ship across Pakistan. Delivery charges and timing depend on your city and order size and are confirmed when we quote.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section class="order" id="order">
+  <div class="wrap">
+    <div class="order-box reveal">
+      <div class="order-side">
+        <img class="bg" src="https://images.unsplash.com/photo-1782038522695-12ecda5b5e6d?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy">
+        <div>
+          <span class="eyebrow" style="color:#ffd3e1">Let's begin</span>
+          <h2>Let your <em>dawat</em> bloom</h2>
+          <p>Tell us a little about your celebration and we'll reply with a design preview and a clear quote, with no pressure.</p>
+        </div>
+        <div class="contact">
+          <a href="mailto:hello@bloomdawat.pk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span>hello@bloomdawat.pk</a>
+          <a href="https://wa.me/920000000000"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 01-13.500 7.800L3 21l1.300-4.300A9 9 0 1121 12z"/></svg></span>WhatsApp us</a>
+        </div>
+        <svg class="deco" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#head"/></svg>
+      </div>
+
+      <form action="mailto:hello@bloomdawat.pk" method="post" enctype="text/plain">
+        <div class="field">
+          <label class="l" for="name">Your name</label>
+          <input class="i" id="name" name="name" type="text" placeholder="e.g. Ayesha Khan" required>
+        </div>
+        <div class="field">
+          <label class="l" for="phone">Phone / WhatsApp</label>
+          <input class="i" id="phone" name="phone" type="tel" placeholder="03xx xxxxxxx" required>
+        </div>
+        <div class="field">
+          <label class="l" for="event">Event</label>
+          <select class="i" id="event" name="event">
+            <option>Nikkah</option>
+            <option>Mehndi</option>
+            <option>Barat</option>
+            <option>Walima</option>
+            <option>Engagement</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="l" for="date">Event date</label>
+          <input class="i" id="date" name="date" type="date">
+        </div>
+        <div class="field">
+          <label class="l" for="qty">Number of favours</label>
+          <input class="i" id="qty" name="qty" type="number" min="25" placeholder="e.g. 150">
+        </div>
+        <div class="field">
+          <label class="l" for="flower">Preferred flower</label>
+          <select class="i" id="flower" name="flower">
+            <option>Marigold</option>
+            <option>Cosmos</option>
+            <option>Zinnia</option>
+            <option>Sweet Alyssum</option>
+            <option>Surprise me (mix)</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label class="l" for="msg">Anything else?</label>
+          <textarea class="i" id="msg" name="message" placeholder="Names on the card, colours, a special message…"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Request my design &amp; quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="fine">No payment now. We'll reply within a day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo">Bloom <i>Dawat</i></a>
+        <p>Plantable wedding favours that turn thank-yous into flowers. Made with care, paper and a few good seeds.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#idea">The Idea</a></li>
+          <li><a href="#how">How it Grows</a></li>
+          <li><a href="#designs">Designs</a></li>
+          <li><a href="#flowers">Flowers</a></li>
+          <li><a href="#plans">Packages</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <ul>
+          <li><a href="mailto:hello@bloomdawat.pk">hello@bloomdawat.pk</a></li>
+          <li><a href="https://wa.me/920000000000">WhatsApp</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#order">Order favours</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Bloom Dawat. All rights reserved.</span>
+      <span>Plant it. Water it. Watch it bloom.</span>
+    </div>
+    <p class="credits">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Thomas Beaman, Aaron Burden, Sushanta Rokka, Elly M, 雙 film, Ksenia Pixelesse, Volodymyr Lymariev, Ngan Nguyen and Tanuj Adhikary. Seed packet, packaging, growth and botanical illustrations are original drawings.</p>
+  </div>
+  <div class="big-word" aria-hidden="true">Bloom</div>
+</footer>
+
+</body>
+</html>
